@@ -1,0 +1,593 @@
+expr: THEN
+##
+## Ends in an error in state: 0.
+##
+## expr' -> . expr [ # ]
+##
+## The known suffix of the stack is as follows:
+##
+##
+
+Unexpected input
+
+expr: SND THEN
+##
+## Ends in an error in state: 2.
+##
+## appexpr -> SND . atomexpr [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+##
+## The known suffix of the stack is as follows:
+## SND
+##
+
+Expected expression
+
+expr: LPAREN THEN
+##
+## Ends in an error in state: 3.
+##
+## atomexpr -> LPAREN . expr COMMA expr RPAREN [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+## atomexpr -> LPAREN . expr RPAREN [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+##
+## The known suffix of the stack is as follows:
+## LPAREN
+##
+
+Expected expression
+
+main: LAMBDA TRUE
+##
+## Ends in an error in state: 4.
+##
+## expr -> LAMBDA . IDENT COLON typ DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA
+##
+
+Expected identifier
+
+main: LAMBDA IDENT TRUE
+##
+## Ends in an error in state: 5.
+##
+## expr -> LAMBDA IDENT . COLON typ DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT
+##
+
+Expected type annotation
+
+main: LAMBDA IDENT COLON TRUE
+##
+## Ends in an error in state: 6.
+##
+## expr -> LAMBDA IDENT COLON . typ DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT COLON
+##
+
+Expected type
+
+main: LAMBDA IDENT COLON BOOL TRUE
+##
+## Ends in an error in state: 8.
+##
+## expr -> LAMBDA IDENT COLON typ . DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+## typ -> typ . STAR typ [ STAR DOT ARROW ]
+## typ -> typ . ARROW typ [ STAR DOT ARROW ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT COLON typ
+##
+
+Expected .
+
+expr: LAMBDA IDENT COLON BOOL STAR TRUE
+##
+## Ends in an error in state: 9.
+##
+## typ -> typ STAR . typ [ STAR DOT ARROW ]
+##
+## The known suffix of the stack is as follows:
+## typ STAR
+##
+
+Expected type
+
+main: LAMBDA IDENT COLON BOOL DOT THEN
+##
+## Ends in an error in state: 11.
+##
+## expr -> LAMBDA IDENT COLON typ DOT . expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT COLON typ DOT
+##
+
+Expected expression
+
+main: IF THEN
+##
+## Ends in an error in state: 12.
+##
+## expr -> IF . expr THEN expr ELSE expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## IF
+##
+
+Expected expression
+
+expr: FST THEN
+##
+## Ends in an error in state: 14.
+##
+## appexpr -> FST . atomexpr [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+##
+## The known suffix of the stack is as follows:
+## FST
+##
+
+Expected expression
+
+main: IF FALSE RPAREN
+##
+## Ends in an error in state: 17.
+##
+## expr -> IF expr . THEN expr ELSE expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## IF expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 24, spurious reduction of production appexprwlams -> appexpr
+## In state 23, spurious reduction of production expr -> appexprwlams
+##
+
+Expected then
+
+main: IF FALSE THEN THEN
+##
+## Ends in an error in state: 18.
+##
+## expr -> IF expr THEN . expr ELSE expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## IF expr THEN
+##
+
+Expected expression
+
+main: IF FALSE THEN FALSE THEN
+##
+## Ends in an error in state: 19.
+##
+## expr -> IF expr THEN expr . ELSE expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## IF expr THEN expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 24, spurious reduction of production appexprwlams -> appexpr
+## In state 23, spurious reduction of production expr -> appexprwlams
+##
+
+Expected else
+
+main: IF FALSE THEN FALSE ELSE THEN
+##
+## Ends in an error in state: 20.
+##
+## expr -> IF expr THEN expr ELSE . expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## IF expr THEN expr ELSE
+##
+
+Expected expression
+
+main: FALSE STAR
+##
+## Ends in an error in state: 24.
+##
+## appexpr -> appexpr . atomexpr [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA ]
+## appexprwlams -> appexpr . [ THEN RPAREN EOF ELSE COMMA ]
+## appexprwlams -> appexpr . LAMBDA IDENT COLON typ DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## appexpr
+##
+
+Unexpected input
+
+main: FALSE LAMBDA TRUE
+##
+## Ends in an error in state: 25.
+##
+## appexprwlams -> appexpr LAMBDA . IDENT COLON typ DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA
+##
+
+Expected identifier
+
+main: FALSE LAMBDA IDENT TRUE
+##
+## Ends in an error in state: 26.
+##
+## appexprwlams -> appexpr LAMBDA IDENT . COLON typ DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT
+##
+
+Expected type annotation
+
+main: FALSE LAMBDA IDENT COLON TRUE
+##
+## Ends in an error in state: 27.
+##
+## appexprwlams -> appexpr LAMBDA IDENT COLON . typ DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT COLON
+##
+
+Expected type
+
+main: FALSE LAMBDA IDENT COLON BOOL TRUE
+##
+## Ends in an error in state: 28.
+##
+## appexprwlams -> appexpr LAMBDA IDENT COLON typ . DOT expr [ THEN RPAREN EOF ELSE COMMA ]
+## typ -> typ . STAR typ [ STAR DOT ARROW ]
+## typ -> typ . ARROW typ [ STAR DOT ARROW ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT COLON typ
+##
+
+Expected .
+
+main: FALSE LAMBDA IDENT COLON BOOL DOT THEN
+##
+## Ends in an error in state: 29.
+##
+## appexprwlams -> appexpr LAMBDA IDENT COLON typ DOT . expr [ THEN RPAREN EOF ELSE COMMA ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT COLON typ DOT
+##
+
+Expected expression
+
+expr: LAMBDA IDENT COLON BOOL ARROW TRUE
+##
+## Ends in an error in state: 31.
+##
+## typ -> typ ARROW . typ [ STAR DOT ARROW ]
+##
+## The known suffix of the stack is as follows:
+## typ ARROW
+##
+
+Expected type
+
+expr: LAMBDA IDENT COLON BOOL ARROW BOOL TRUE
+##
+## Ends in an error in state: 32.
+##
+## typ -> typ . STAR typ [ STAR DOT ARROW ]
+## typ -> typ . ARROW typ [ STAR DOT ARROW ]
+## typ -> typ ARROW typ . [ STAR DOT ARROW ]
+##
+## The known suffix of the stack is as follows:
+## typ ARROW typ
+##
+
+Expected .
+
+expr: LPAREN FALSE THEN
+##
+## Ends in an error in state: 35.
+##
+## atomexpr -> LPAREN expr . COMMA expr RPAREN [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+## atomexpr -> LPAREN expr . RPAREN [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+##
+## The known suffix of the stack is as follows:
+## LPAREN expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 24, spurious reduction of production appexprwlams -> appexpr
+## In state 23, spurious reduction of production expr -> appexprwlams
+##
+
+Expected ) or ,
+
+expr: LPAREN FALSE COMMA THEN
+##
+## Ends in an error in state: 37.
+##
+## atomexpr -> LPAREN expr COMMA . expr RPAREN [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+##
+## The known suffix of the stack is as follows:
+## LPAREN expr COMMA
+##
+
+Expected expression
+
+expr: LPAREN FALSE COMMA FALSE THEN
+##
+## Ends in an error in state: 38.
+##
+## atomexpr -> LPAREN expr COMMA expr . RPAREN [ TRUE THEN RPAREN LPAREN LAMBDA IDENT FALSE EOF ELSE COMMA # ]
+##
+## The known suffix of the stack is as follows:
+## LPAREN expr COMMA expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 24, spurious reduction of production appexprwlams -> appexpr
+## In state 23, spurious reduction of production expr -> appexprwlams
+##
+
+Expected )
+
+expr: LAMBDA TRUE
+##
+## Ends in an error in state: 41.
+##
+## expr -> LAMBDA . IDENT COLON typ DOT expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA
+##
+
+Expected identifier
+
+expr: LAMBDA IDENT TRUE
+##
+## Ends in an error in state: 42.
+##
+## expr -> LAMBDA IDENT . COLON typ DOT expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT
+##
+
+Expected type annotation
+
+expr: LAMBDA IDENT COLON TRUE
+##
+## Ends in an error in state: 43.
+##
+## expr -> LAMBDA IDENT COLON . typ DOT expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT COLON
+##
+
+Expected type
+
+expr: LAMBDA IDENT COLON BOOL TRUE
+##
+## Ends in an error in state: 44.
+##
+## expr -> LAMBDA IDENT COLON typ . DOT expr [ # ]
+## typ -> typ . STAR typ [ STAR DOT ARROW ]
+## typ -> typ . ARROW typ [ STAR DOT ARROW ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT COLON typ
+##
+
+Expected .
+
+expr: LAMBDA IDENT COLON BOOL DOT THEN
+##
+## Ends in an error in state: 45.
+##
+## expr -> LAMBDA IDENT COLON typ DOT . expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## LAMBDA IDENT COLON typ DOT
+##
+
+Expected expression
+
+expr: IF THEN
+##
+## Ends in an error in state: 46.
+##
+## expr -> IF . expr THEN expr ELSE expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## IF
+##
+
+Expected expression
+
+expr: IF FALSE RPAREN
+##
+## Ends in an error in state: 47.
+##
+## expr -> IF expr . THEN expr ELSE expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## IF expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 24, spurious reduction of production appexprwlams -> appexpr
+## In state 23, spurious reduction of production expr -> appexprwlams
+##
+
+Expected then
+
+expr: IF FALSE THEN THEN
+##
+## Ends in an error in state: 48.
+##
+## expr -> IF expr THEN . expr ELSE expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## IF expr THEN
+##
+
+Expected expression
+
+expr: IF FALSE THEN FALSE THEN
+##
+## Ends in an error in state: 49.
+##
+## expr -> IF expr THEN expr . ELSE expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## IF expr THEN expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 24, spurious reduction of production appexprwlams -> appexpr
+## In state 23, spurious reduction of production expr -> appexprwlams
+##
+
+Expected else
+
+expr: IF FALSE THEN FALSE ELSE THEN
+##
+## Ends in an error in state: 50.
+##
+## expr -> IF expr THEN expr ELSE . expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## IF expr THEN expr ELSE
+##
+
+Expected expression
+
+expr: FALSE THEN
+##
+## Ends in an error in state: 53.
+##
+## appexpr -> appexpr . atomexpr [ TRUE LPAREN LAMBDA IDENT FALSE # ]
+## appexprwlams -> appexpr . [ # ]
+## appexprwlams -> appexpr . LAMBDA IDENT COLON typ DOT expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## appexpr
+##
+
+Unexpected input
+
+expr: FALSE LAMBDA TRUE
+##
+## Ends in an error in state: 54.
+##
+## appexprwlams -> appexpr LAMBDA . IDENT COLON typ DOT expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA
+##
+
+Expected identifier
+
+expr: FALSE LAMBDA IDENT TRUE
+##
+## Ends in an error in state: 55.
+##
+## appexprwlams -> appexpr LAMBDA IDENT . COLON typ DOT expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT
+##
+
+Expected type annotation
+
+expr: FALSE LAMBDA IDENT COLON TRUE
+##
+## Ends in an error in state: 56.
+##
+## appexprwlams -> appexpr LAMBDA IDENT COLON . typ DOT expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT COLON
+##
+
+Expected type
+
+expr: FALSE LAMBDA IDENT COLON BOOL TRUE
+##
+## Ends in an error in state: 57.
+##
+## appexprwlams -> appexpr LAMBDA IDENT COLON typ . DOT expr [ # ]
+## typ -> typ . STAR typ [ STAR DOT ARROW ]
+## typ -> typ . ARROW typ [ STAR DOT ARROW ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT COLON typ
+##
+
+Expected .
+
+expr: FALSE LAMBDA IDENT COLON BOOL DOT THEN
+##
+## Ends in an error in state: 58.
+##
+## appexprwlams -> appexpr LAMBDA IDENT COLON typ DOT . expr [ # ]
+##
+## The known suffix of the stack is as follows:
+## appexpr LAMBDA IDENT COLON typ DOT
+##
+
+Expected expression
+
+main: THEN
+##
+## Ends in an error in state: 62.
+##
+## main' -> . main [ # ]
+##
+## The known suffix of the stack is as follows:
+##
+##
+
+Unexpected input
+
+main: FALSE THEN
+##
+## Ends in an error in state: 64.
+##
+## main -> expr . EOF [ # ]
+##
+## The known suffix of the stack is as follows:
+## expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 24, spurious reduction of production appexprwlams -> appexpr
+## In state 23, spurious reduction of production expr -> appexprwlams
+##
+
+Unexpected input
+
