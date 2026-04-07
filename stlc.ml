@@ -66,7 +66,7 @@ type context = typ Ctx.t
 let rec typecheck (ctx: context) (e: expr) : typ =
   match e with
   | Var x -> 
-      (match Ctx.find_opt ctx with
+      (match Ctx.find_opt x ctx with
       | Some t  -> t
       | None    -> raise (TypeError ("Unbound var: " ^ x)))
   | Lambda (x, t, e) ->
@@ -74,9 +74,33 @@ let rec typecheck (ctx: context) (e: expr) : typ =
       let type_body = typecheck new_ctx e in
       Arrow (t, type_body)
   | App (e1, e2) ->
-
-
-
+      let t1 = typecheck ctx e1 in
+      let t2 = typecheck ctx e2 in
+      (match t1 with
+      | Arrow (t_in, t_out) ->
+          if (types_eq t2 t_in) 
+          then t_out
+          else raise (TypeError ("Argument type did not match: expected " ^ pretty_print_typ t_in ^ "; instead got " ^ pretty_print_typ t2))
+      | _ -> raise (TypeError ("Apploed expr is not of type function")))
+  | BoolConst _ -> Bool
+  | If (e1, e2, e3) ->
+      let t1 = typecheck ctx e1 in
+      let t2 = typecheck ctx e2 in
+      let t3 = typecheck ctx e3 in
+      if not (types_eq t1 Bool)
+      then raise (TypeError ("e1 / condition must be a boolean"))
+      else if not (types_eq t2 t3)
+      then raise (TypeError ("e2 and e3 did not match: " ^ pretty_print_typ t2 ^ " != " ^ pretty_print_typ t3))
+      else t2
+  | Pair (e1, e2) -> Prod (typecheck ctx e1, typecheck ctx e2)
+  | Fst e ->
+      (match (typecheck ctx e) with
+      | Prod (t1, _)  -> t1
+      | _ -> raise (TypeError ("Fst expects type pair")))
+  | Snd e ->
+      (match (typecheck ctx e) with
+      | Prod (_, t2) -> t2
+      | _ -> raise (TypeError ("Snd expects type pair")))
 
 
 open Lambdaenc
