@@ -4,6 +4,8 @@
 !*stlc.ml
 !*lambdaenc.ml
 !*written_hw4.pdf
+!*.gitignore
+!*README.md
 
 *.annot
 *.cmo
