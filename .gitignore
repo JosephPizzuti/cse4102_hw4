@@ -1,3 +1,10 @@
+# ignore all but modified files
+*
+!*lambda.ml
+!*stlc.ml
+!*lambdaenc.ml
+!*written_hw4.pdf
+
 *.annot
 *.cmo
 *.cma
