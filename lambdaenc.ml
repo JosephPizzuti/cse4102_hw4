@@ -11,9 +11,9 @@ let true_enc = Lambda ("t", Lambda ("f", Var "t"))
 let false_enc = Lambda ("t", Lambda ("f", Var "f"))
 
 let pair_enc (a: expr) (b: expr) : expr =
-  raise Util.Unimplemented
+ Lambda ("selector", app2 (Var "selector") a b)
 
 let fst_enc (e: expr) : expr =
-  raise Util.Unimplemented
+  App (e, true_enc)
 let snd_enc (e: expr) : expr =
-  raise Util.Unimplemented
+  App (e, false_enc)

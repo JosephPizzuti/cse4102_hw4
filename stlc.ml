@@ -64,7 +64,20 @@ let rec types_eq t1 t2 =
 type context = typ Ctx.t
 
 let rec typecheck (ctx: context) (e: expr) : typ =
-  raise Util.Unimplemented
+  match e with
+  | Var x -> 
+      (match Ctx.find_opt ctx with
+      | Some t  -> t
+      | None    -> raise (TypeError ("Unbound var: " ^ x)))
+  | Lambda (x, t, e) ->
+      let new_ctx = Ctx.add x t ctx in
+      let type_body = typecheck new_ctx e in
+      Arrow (t, type_body)
+  | App (e1, e2) ->
+
+
+
+
 
 open Lambdaenc
 module L = Lambda
